@@ -15,20 +15,28 @@ export const App = () => {
 
 	const onClickOperandButton = (nam) => {
 		if (!thereIsOperator) {
-			setOperand1((prevOperand1) => {
-				const newOperand1 = prevOperand1 + nam;
-				console.log('Operand 1 = ', newOperand1);
-				console.log('Operand 2 = ', operand2);
-				return newOperand1;
-			});
+			if (nam === '0' && operand1 === '') {
+				return null;
+			} else {
+				setOperand1((prevOperand1) => {
+					const newOperand1 = prevOperand1 + nam;
+					console.log('Operand 1 = ', newOperand1);
+					console.log('Operand 2 = ', operand2);
+					return newOperand1;
+				});
+			}
 			setResult('');
 		} else {
-			setOperand2((prevOperand2) => {
-				const newOperand2 = prevOperand2 + nam;
-				console.log('Operand 1 = ', operand1);
-				console.log('Operand 2 = ', newOperand2);
-				return newOperand2;
-			});
+			if (nam === '0' && operand2 === '') {
+				return null;
+			} else {
+				setOperand2((prevOperand2) => {
+					const newOperand2 = prevOperand2 + nam;
+					console.log('Operand 1 = ', operand1);
+					console.log('Operand 2 = ', newOperand2);
+					return newOperand2;
+				});
+			}
 		}
 	};
 
@@ -59,8 +67,6 @@ export const App = () => {
 		setOperator('');
 		setResult('');
 	};
-
-	const onClickInput = () => {};
 
 	return (
 		<div className={styles.container}>
@@ -93,19 +99,17 @@ export const App = () => {
 					)}
 				</div>
 				<div className={styles['buttons-container']}>
-					{NUMS.map((number) => {
-						if (number === '0') {
-							return (
-								<button
-									className={styles['button']}
-									onClick={() => onClickOperandButton(number)}
-									key={number}
-								>
-									{NUMS[number]}
-								</button>
-							);
-						}
-					})}
+					{NUMS.map((number) =>
+						number === '0' ? (
+							<button
+								className={styles['button']}
+								onClick={() => onClickOperandButton(number)}
+								key={number}
+							>
+								{number}
+							</button>
+						) : null,
+					)}
 				</div>
 			</div>
 			<div className={styles['buttons-container']}>
